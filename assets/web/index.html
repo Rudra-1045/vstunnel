@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+        name="theme-color"
+        content="#080b08"
+    />
+
+    <title>VS Tunnel Launcher</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <span class="badge">
+                Rudra Pr. Singh
+            </span>
+
+            <h1>Dev Tunnel Launcher</h1>
+
+            <p class="subtitle">
+                Enter a tunnel ID and port number to build and open
+                the live <code>devtunnels.ms</code> URL in your browser.
+            </p>
+
+        </header>
+
+
+        <!-- LAUNCHER FORM -->
+        <form
+            id="launcher-form"
+            class="card"
+            novalidate
+        >
+
+            <!-- TUNNEL ID -->
+            <div class="field">
+
+                <label for="tunnel-id">
+                    Tunnel ID
+                </label>
+
+                <input
+                    id="tunnel-id"
+                    name="tunnelId"
+                    type="text"
+                    placeholder="e.g. bright-meadow-12345"
+                    autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    required
+                />
+
+                <small class="hint">
+                    Paste the ID part of your tunnel
+                    (without <code>https://</code> or port suffix).
+                </small>
+
+            </div>
+
+
+            <!-- PORT AND REGION -->
+            <div class="row">
+
+                <!-- PORT NUMBER -->
+                <div class="field">
+
+                    <label for="port-number">
+                        Port Number
+                    </label>
+
+                    <input
+                        id="port-number"
+                        name="port"
+                        type="number"
+                        min="1"
+                        max="65535"
+                        step="1"
+                        inputmode="numeric"
+                        placeholder="e.g. 2100"
+                        required
+                    />
+
+                    <small class="hint">
+                        Range: 1 – 65535
+                    </small>
+
+                </div>
+
+
+                <!-- REGION -->
+                <div class="field">
+
+                    <label for="region-code">
+                        Region (Optional)
+                    </label>
+
+                    <select
+                        id="region-code"
+                        name="region"
+                    >
+
+                        <option value="">
+                            Default (global)
+                        </option>
+
+                        <option value="inc1">inc1</option>
+                        <option value="euw">euw</option>
+                        <option value="use">use</option>
+                        <option value="usw">usw</option>
+                        <option value="asse">asse</option>
+                        <option value="aps">aps</option>
+
+                    </select>
+
+                    <small class="hint">
+                        Only if your tunnel uses a regional host.
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- GENERATED URL PREVIEW -->
+            <div class="preview-box">
+
+                <div class="preview-header">
+
+                    <span>
+                        Generated Tunnel URL
+                    </span>
+
+                    <button
+                        type="button"
+                        id="copy-btn"
+                        class="btn-secondary"
+                    >
+                        Copy
+                    </button>
+
+                </div>
+
+                <div
+                    id="url-preview"
+                    class="url-output"
+                >
+                    https://&lt;tunnel-id&gt;-2100.devtunnels.ms
+                </div>
+
+            </div>
+
+
+            <!-- ERROR MESSAGE -->
+            <p
+                id="error-msg"
+                class="error-msg"
+                role="alert"
+                aria-live="polite"
+            ></p>
+
+
+            <!-- ACTION BUTTONS -->
+            <div class="actions">
+
+                <button
+                    type="submit"
+                    id="open-btn"
+                    class="btn-primary"
+                >
+                    Open Tunnel in Browser
+                </button>
+
+                <button
+                    type="button"
+                    id="clear-btn"
+                    class="btn-ghost"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- INFORMATION SECTION -->
+        <!-- Kept commented, as in your original HTML -->
+
+        <!--
+        <section class="card info-card">
+
+            <h2>How This Works</h2>
+
+            <ol class="steps">
+
+                <li>
+                    <strong>
+                        Start your local server and forward the port:
+                    </strong>
+
+                    Run your local app on a port (such as 2100)
+                    and forward it in VS Code.
+                </li>
+
+                <li>
+                    <strong>
+                        Set visibility to Public:
+                    </strong>
+
+                    In VS Code's Ports panel, set the forwarded
+                    port to Public.
+                </li>
+
+                <li>
+                    <strong>
+                        Launch the URL:
+                    </strong>
+
+                    Enter your Tunnel ID and port above.
+                </li>
+
+            </ol>
+
+        </section>
+        -->
+
+    </main>
+
+
+    <!-- Main JavaScript -->
+    <script src="js/script.js" defer></script>
+
+</body>
+
+</html>
